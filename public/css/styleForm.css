@@ -11,3 +11,9 @@ input{accent-color:var(--bordo)}
 #btnEnviar{padding:13px;border-radius:10px;background:var(--bordo);color:var(--crema);font-weight:700;cursor:pointer;transition:.3s}
 #btnEnviar:hover{background:var(--gris);color:#000}
 .aviso{font-size:.85rem;margin:0}
+input[type=text],input[type=number]{font-size:16px}
+#btnEnviar{display:block}
+@media(max-width:700px){
+form{margin:14px auto;padding:14px;width:100%}
+.opcion{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 6px}
+}

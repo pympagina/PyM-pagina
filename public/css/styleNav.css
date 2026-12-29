@@ -16,4 +16,13 @@ h1,h2{text-transform:uppercase}
 #carrito:hover{background-color:gray}
 .piePagina{margin-top:30px;padding:18px;border-radius:15px;background:var(--gris);color:#000}
 .redes img{width:56px;height:56px;margin:0 10px}
-@media(max-width:700px){header{flex-direction:column;border-radius:20px;position:static}}
+img,iframe{max-width:100%}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);overflow-wrap:break-word}
+@media(max-width:700px){
+body{padding:8px 8px 90px}
+header{flex-direction:column;border-radius:20px;position:static;padding:10px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
+nav a{min-height:44px;display:flex;align-items:center;margin:2px;padding:8px 12px}
+.botonFlotante{width:48px;height:48px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#carrito{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+}
