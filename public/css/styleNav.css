@@ -51,3 +51,8 @@ body .campo input,body #datoAbonar{background:#0d0a09;color:var(--crema);border-
 @keyframes aparecer{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:no-preference){main,form{animation:aparecer .7s ease both}}
 @media(max-width:700px){body .portada>img{flex:none;width:min(270px,82%);padding:12px;box-shadow:0 0 40px rgba(255,126,95,.45)}}
+/* Pie siempre abajo cuando hay poco contenido */
+body:has(.piePagina){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(.piePagina) main{width:100%;margin:0 auto 30px}
+body:has(.piePagina) .piePagina{margin-top:auto}
+@media(max-width:700px){body:has(.piePagina){padding-bottom:8px}}
