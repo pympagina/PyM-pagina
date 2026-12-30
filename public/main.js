@@ -2,7 +2,7 @@
 const formulario = document.querySelector('form');
 
 if (formulario) {
-    const numeroPedidos = '5493547672596';
+    const numeroPedidos = '5493547631143';
 
     const datoNombre = document.querySelector('#datoNombre');
     const datoMensaje = document.querySelector('#datoMensaje');
