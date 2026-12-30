@@ -9,7 +9,6 @@
   <title>PyM Rotisería</title>
 </head>
 <body>
-<script src="public/main.js"></script>
 <header>
   <a href="index.html" class="logo"><img src="public/images/Logo (2).png" alt="Logo PyM"><span class="nombreEmpresa">PyM Anisacate</span></a>
   <nav><a href="index.html" class="activo">Inicio</a><a href="index.html#carta">Carta</a><a href="about.html">Sobre Nosotros</a></nav>
@@ -27,32 +26,24 @@
   </section>
   <section class="contenedorCat">
     <h2>Categorías</h2>
-    <div class="categorias">
-    <a class="elementosCat" href="#carta"><img src="public/images/imgsCategoria/CocaCola.png" alt=""><span>Bebidas</span></a>
-    <a class="elementosCat" href="#carta"><img src="public/images/imgsCategoria/hamburguesa.PNG" alt=""><span>Hamburguesas</span></a>
-    <a class="elementosCat" href="#carta"><img src="public/images/imgsCategoria/Lomito.png" alt=""><span>Lomitos</span></a>
-    <a class="elementosCat" href="#carta"><img src="public/images/imgsCategoria/Empanadas.png" alt=""><span>Empanadas</span></a>
-    </div>
+    <div class="categorias" id="listaCategorias"></div>
   </section>
   <section id="carta">
     <h2>La carta</h2>
-    <div class="grilla">
-    <article class="producto"><img src="public/images/imgsCategoria/hamburguesa.PNG" alt="Hamburguesa"><h3>Hamburguesa</h3><p>Descripción a completar</p><div class="fila"><strong>$ —</strong><a href="order.html" class="mas" aria-label="Pedir Hamburguesa">+</a></div></article>
-    <article class="producto"><img src="public/images/imgsCategoria/Lomito.png" alt="Lomito"><h3>Lomito</h3><p>Descripción a completar</p><div class="fila"><strong>$ —</strong><a href="order.html" class="mas" aria-label="Pedir Lomito">+</a></div></article>
-    <article class="producto"><img src="public/images/Logo.png" alt="Pancho"><h3>Pancho</h3><p>Descripción a completar</p><div class="fila"><strong>$ —</strong><a href="order.html" class="mas" aria-label="Pedir Pancho">+</a></div></article>
-    <article class="producto"><img src="public/images/Logo.png" alt="Pizza"><h3>Pizza</h3><p>Descripción a completar</p><div class="fila"><strong>$ —</strong><a href="order.html" class="mas" aria-label="Pedir Pizza">+</a></div></article>
-    <article class="producto"><img src="public/images/Logo.png" alt="Sánguche de milanesa"><h3>Sánguche de milanesa</h3><p>Descripción a completar</p><div class="fila"><strong>$ —</strong><a href="order.html" class="mas" aria-label="Pedir Sánguche de milanesa">+</a></div></article>
-    </div>
+    <button type="button" id="verTodo" class="boton secundario" hidden>Ver todo</button>
+    <div class="grilla" id="grillaProductos"></div>
   </section>
 </main>
 <a href="order.html" class="botonFlotante" id="carrito" aria-label="Pedido"></a>
-<a href="https://wa.me/3516781462" class="botonFlotante" id="wpp" aria-label="WhatsApp"></a>
+<a href="https://wa.me/5493547631143" class="botonFlotante" id="wpp" aria-label="WhatsApp"></a>
 <footer class="piePagina" id="Final">
   <div class="redes">
     <a href="https://www.instagram.com/pym_anisacate/"><img src="public/images/InstagramLogo.png" alt="Instagram"></a>
-    <a href="https://wa.me/3516781462"><img src="public/images/wpp.png" alt="WhatsApp"></a>
+    <a href="https://wa.me/5493547631143"><img src="public/images/wpp.png" alt="WhatsApp"></a>
   </div>
   <p>&copy; 2026 PyM Rotisería</p>
 </footer>
+<script src="public/datos.js"></script>
+<script src="public/carta.js"></script>
 </body>
 </html>

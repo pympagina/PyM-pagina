@@ -1,68 +1,67 @@
-const datoNombre = document.querySelector("#datoNombre");
-const datoMensaje = document.querySelector("#datoMensaje");
-const datoDireccion = document.querySelector('#datoDireccion');
+const formulario = document.querySelector('form');
 
-const datoAbonar = document.querySelector('#datoAbonar')
-const textAbonar = document.querySelector('#textAbonar')
+if (formulario) {
+    const numeroPedidos = '5493547631143';
 
-const btnEnviar = document.querySelector('#btnEnviar');
+    const datoNombre = document.querySelector('#datoNombre');
+    const datoMensaje = document.querySelector('#datoMensaje');
+    const datoDireccion = document.querySelector('#datoDireccion');
+    const datoAbonar = document.querySelector('#datoAbonar');
+    const textAbonar = document.querySelector('#textAbonar');
+    const btnEnviar = document.querySelector('#btnEnviar');
 
-function manejarCambioRadio() {
-    const valorRadio = document.querySelector('input[name="formaEntrega"]:checked');
-    if (valorRadio.value === 'Envio a domicilio') {
-        datoDireccion.disabled = false;
-        datoDireccion.style.opacity='1'
-    } else{
-        datoDireccion.disabled = true;
-        datoDireccion.style.opacity='0'
+    const elegido = (nombre) => document.querySelector(`input[name="${nombre}"]:checked`)?.value;
+
+    // Muestra la dirección solo con envío, y el monto solo con efectivo
+    function actualizarCampos() {
+        const esEnvio = elegido('formaEntrega') === 'Envio a domicilio';
+        const esEfectivo = elegido('metodoPago') === 'En efectivo';
+
+        datoDireccion.disabled = !esEnvio;
+        datoDireccion.style.opacity = esEnvio ? '1' : '0';
+        datoAbonar.disabled = !esEfectivo;
+        datoAbonar.style.opacity = esEfectivo ? '1' : '0';
+        textAbonar.style.opacity = esEfectivo ? '1' : '0';
     }
-}
 
-// Agrega evento change a todos los radio buttons
-const radios = document.querySelectorAll('input[name="formaEntrega"]');
-radios.forEach(radio => {
-    radio.addEventListener('change', manejarCambioRadio);
-});
+    function enviar() {
+        const nombre = datoNombre.value.trim();
+        const direccion = datoDireccion.value.trim();
+        const entrega = elegido('formaEntrega');
+        const pago = elegido('metodoPago');
+        const productos = carrito.detalle();
+        const total = carrito.total();
 
-function MetodoDePago() {
-    const valorRadio = document.querySelector('input[name="metodoPago"]:checked');
-    if (valorRadio.value === 'En efectivo') {
-        textAbonar.style.opacity = '1'
-
-        datoAbonar.disabled = false;
-        datoAbonar.style.opacity='1'
-    } else{
-        textAbonar.style.opacity = '0'
-
-        datoAbonar.disabled = true;
-        datoAbonar.style.opacity='0'
-    }
-}
-
-// Agrega evento change a todos los radio buttons
-const radiosMetodoPago = document.querySelectorAll('input[name="metodoPago"]');
-radiosMetodoPago.forEach(rad => {
-    rad.addEventListener('change', MetodoDePago);
-});
-
-
-function enviar() {
-    const valorRadio = document.querySelector('input[name="formaEntrega"]:checked');
-    const valorRadioMetodoPago = document.querySelector('input[name="metodoPago"]:checked');
-
-    if (datoNombre.value === '' || !valorRadio || !valorRadioMetodoPago || datoAbonar.value < 1) {
-        alert('Para realizar un pedido, se deben llenar todos los campos obligatorios con respuestas validas.');
-    } else {
-        const valorCheckbox = document.querySelectorAll('input[type="checkbox"]:checked');
-        let nombresSeleccionados = "";
-
-        for (let i = 0; i < valorCheckbox.length; i++) {
-            nombresSeleccionados += valorCheckbox[i].value;
-            if (i < valorCheckbox.length - 1) {
-                nombresSeleccionados += " ";
-            }
+        const faltantes = [];
+        if (productos.length === 0) faltantes.push('al menos un producto');
+        if (!pago) faltantes.push('el método de pago');
+        if (pago === 'En efectivo') {
+            if (!(Number(datoAbonar.value) > 0)) faltantes.push('con cuánto abonás');
+            else if (total !== null && Number(datoAbonar.value) < total) faltantes.push('un monto que cubra el total');
         }
-        mensaje = `https://api.whatsapp.com/send?phone=+5493547672596&text=${'*PEDIDO*'}%0A${'Nombre: '}${datoNombre.value}%0A${'Dirección: '}${datoDireccion.value}%0A${'Producto: '}${nombresSeleccionados}%0A${'Metodo de pago: '}${valorRadioMetodoPago.value}%20${'$'}${datoAbonar.value}%0A${'Forma de entrega: '}${valorRadio.value}%0A${datoMensaje.value}`;
-        btnEnviar.href = mensaje;
+        if (!entrega) faltantes.push('la forma de entrega');
+        if (!nombre) faltantes.push('tu nombre');
+        if (entrega === 'Envio a domicilio' && !direccion) faltantes.push('la dirección');
+
+        if (faltantes.length > 0) {
+            alert('Para hacer el pedido falta: ' + faltantes.join(', ') + '.');
+            return;
+        }
+
+        const lineas = ['*PEDIDO*', `Nombre: ${nombre}`, 'Productos:', ...productos, `Total: ${carrito.precio(total)}`];
+        lineas.push(`Forma de entrega: ${entrega}`);
+        if (entrega === 'Envio a domicilio') lineas.push(`Dirección: ${direccion}`);
+        lineas.push(pago === 'En efectivo' ? `Pago: en efectivo, abona con $${datoAbonar.value}` : 'Pago: por transferencia');
+        if (datoMensaje.value.trim()) lineas.push(`Mensaje: ${datoMensaje.value.trim()}`);
+
+        // encodeURIComponent evita que símbolos como & o # corten el mensaje
+        window.location.href = `https://wa.me/${numeroPedidos}?text=${encodeURIComponent(lineas.join('\n'))}`;
     }
+
+    formulario.addEventListener('change', actualizarCampos);
+    formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        enviar();
+    });
+    btnEnviar.addEventListener('click', enviar);
 }
