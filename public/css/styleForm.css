@@ -8,11 +8,16 @@ input{accent-color:var(--bordo)}
 #textAbonar{display:block}
 .campo{text-align:left;font-weight:600}
 .campo input,#datoAbonar{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--gris);border-radius:8px}
-#btnEnviar{padding:13px;border-radius:10px;background:var(--bordo);color:var(--crema);font-weight:700;cursor:pointer;transition:.3s}
+#btnEnviar{width:100%;padding:13px;border:0;border-radius:10px;background:var(--bordo);color:var(--crema);font:inherit;font-weight:700;cursor:pointer;transition:.3s}
 #btnEnviar:hover{background:var(--gris);color:#000}
 .aviso{font-size:.85rem;margin:0}
 input[type=text],input[type=number]{font-size:16px}
 #btnEnviar{display:block}
+/* Cantidad de cada producto */
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.item input{width:76px;min-height:44px;flex:none;text-align:center;border:1px solid #4a3a34;border-radius:8px;background:#0d0a09;color:var(--crema)}
+/* Oculta los campos que no corresponden, sin dejar huecos */
+#textAbonar:has(input:disabled),.campo:has(input:disabled){display:none}
 @media(max-width:700px){
 form{margin:14px auto;padding:14px;width:100%}
 .opcion{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 6px}

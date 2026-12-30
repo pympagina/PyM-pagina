@@ -16,19 +16,25 @@
 <form action="">
   <h1>Finalizar pedido</h1>
   <div class="formaEntrega">
+    <h4>¿Qué vas a pedir?*</h4>
+    <label class="item">Hamburguesa <input type="number" data-producto="Hamburguesa" min="0" max="50" value="0" inputmode="numeric"></label>
+    <label class="item">Lomito <input type="number" data-producto="Lomito" min="0" max="50" value="0" inputmode="numeric"></label>
+    <label class="item">Pancho <input type="number" data-producto="Pancho" min="0" max="50" value="0" inputmode="numeric"></label>
+    <label class="item">Pizza <input type="number" data-producto="Pizza" min="0" max="50" value="0" inputmode="numeric"></label>
+    <label class="item">Sánguche de milanesa <input type="number" data-producto="Sánguche de milanesa" min="0" max="50" value="0" inputmode="numeric"></label>
     <h4>Ingredientes</h4>
     <label class="opcion"><input type="checkbox" name="Ingrediente" value="Tomate"> Tomate</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Cebolla"> Cebolla</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Panceta"> Panceta</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Lechuga"> Lechuga</label>
     <h4>Método de pago*</h4>
     <label class="opcion"><input type="radio" id="efectivo" name="metodoPago" value="En efectivo"> Efectivo</label><label class="opcion"><input type="radio" id="transferencia" name="metodoPago" value="Por transferencia"> Transferencia</label>
-    <label for="datoAbonar" id="textAbonar" style="opacity: 0; transition: opacity 0.3s;">¿Con cuánto abonará?
-      <input id="datoAbonar" type="number" min="1" disabled style="opacity: 0; transition: opacity 0.3s;"></label>
+    <label for="datoAbonar" id="textAbonar">¿Con cuánto abonará?*
+      <input id="datoAbonar" type="number" min="1" inputmode="numeric" disabled></label>
     <h4>Forma de entrega*</h4>
     <label class="opcion"><input type="radio" id="local" name="formaEntrega" value="Retiro en el local"> Retiro en el local</label><label class="opcion"><input type="radio" id="domicilio" name="formaEntrega" value="Envio a domicilio"> Envío a domicilio</label>
   </div>
-  <label class="campo" for="datoNombre">Nombre* <input id="datoNombre" type="text" required></label>
-  <label class="campo" for="datoDireccion">Dirección <input id="datoDireccion" type="text" disabled style="opacity: 0; transition: opacity 0.3s;"></label>
+  <label class="campo" for="datoNombre">Nombre* <input id="datoNombre" type="text" autocomplete="name"></label>
+  <label class="campo" for="datoDireccion">Dirección* <input id="datoDireccion" type="text" autocomplete="street-address" disabled></label>
   <label class="campo" for="datoMensaje">Mensaje <input id="datoMensaje" type="text"></label>
-  <a onclick="enviar()" id="btnEnviar">Enviar</a>
+  <button type="button" id="btnEnviar">Enviar por WhatsApp</button>
   <p class="aviso">Los campos marcados con * son obligatorios.</p>
 </form>
 <script src="public/main.js"></script>
