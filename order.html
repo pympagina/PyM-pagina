@@ -17,11 +17,7 @@
   <h1>Finalizar pedido</h1>
   <div class="formaEntrega">
     <h4>¿Qué vas a pedir?*</h4>
-    <label class="item">Hamburguesa <input type="number" data-producto="Hamburguesa" min="0" max="50" value="0" inputmode="numeric"></label>
-    <label class="item">Lomito <input type="number" data-producto="Lomito" min="0" max="50" value="0" inputmode="numeric"></label>
-    <label class="item">Pancho <input type="number" data-producto="Pancho" min="0" max="50" value="0" inputmode="numeric"></label>
-    <label class="item">Pizza <input type="number" data-producto="Pizza" min="0" max="50" value="0" inputmode="numeric"></label>
-    <label class="item">Sánguche de milanesa <input type="number" data-producto="Sánguche de milanesa" min="0" max="50" value="0" inputmode="numeric"></label>
+    <div id="listaPedido"></div>
     <h4>Ingredientes</h4>
     <label class="opcion"><input type="checkbox" name="Ingrediente" value="Tomate"> Tomate</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Cebolla"> Cebolla</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Panceta"> Panceta</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Lechuga"> Lechuga</label>
     <h4>Método de pago*</h4>
@@ -37,6 +33,8 @@
   <button type="button" id="btnEnviar">Enviar por WhatsApp</button>
   <p class="aviso">Los campos marcados con * son obligatorios.</p>
 </form>
+<script src="public/datos.js"></script>
+<script src="public/carta.js"></script>
 <script src="public/main.js"></script>
 </body>
 </html>
