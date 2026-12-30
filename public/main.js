@@ -1,4 +1,3 @@
-// Este archivo también se carga en el inicio, donde no hay formulario
 const formulario = document.querySelector('form');
 
 if (formulario) {
@@ -30,18 +29,16 @@ if (formulario) {
         const direccion = datoDireccion.value.trim();
         const entrega = elegido('formaEntrega');
         const pago = elegido('metodoPago');
-
-        const productos = [...document.querySelectorAll('input[data-producto]')]
-            .filter((campo) => Number(campo.value) > 0)
-            .map((campo) => `- ${Math.floor(Number(campo.value))} x ${campo.dataset.producto}`);
-
-        const ingredientes = [...document.querySelectorAll('input[name="Ingrediente"]:checked')]
-            .map((campo) => campo.value);
+        const productos = carrito.detalle();
+        const total = carrito.total();
 
         const faltantes = [];
         if (productos.length === 0) faltantes.push('al menos un producto');
         if (!pago) faltantes.push('el método de pago');
-        if (pago === 'En efectivo' && !(Number(datoAbonar.value) > 0)) faltantes.push('con cuánto abonás');
+        if (pago === 'En efectivo') {
+            if (!(Number(datoAbonar.value) > 0)) faltantes.push('con cuánto abonás');
+            else if (total !== null && Number(datoAbonar.value) < total) faltantes.push('un monto que cubra el total');
+        }
         if (!entrega) faltantes.push('la forma de entrega');
         if (!nombre) faltantes.push('tu nombre');
         if (entrega === 'Envio a domicilio' && !direccion) faltantes.push('la dirección');
@@ -51,8 +48,7 @@ if (formulario) {
             return;
         }
 
-        const lineas = ['*PEDIDO*', `Nombre: ${nombre}`, 'Productos:', ...productos];
-        if (ingredientes.length > 0) lineas.push(`Ingredientes: ${ingredientes.join(', ')}`);
+        const lineas = ['*PEDIDO*', `Nombre: ${nombre}`, 'Productos:', ...productos, `Total: ${carrito.precio(total)}`];
         lineas.push(`Forma de entrega: ${entrega}`);
         if (entrega === 'Envio a domicilio') lineas.push(`Dirección: ${direccion}`);
         lineas.push(pago === 'En efectivo' ? `Pago: en efectivo, abona con $${datoAbonar.value}` : 'Pago: por transferencia');

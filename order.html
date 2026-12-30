@@ -16,10 +16,11 @@
 <form action="">
   <h1>Finalizar pedido</h1>
   <div class="formaEntrega">
-    <h4>¿Qué vas a pedir?*</h4>
+    <h4>Tu pedido*</h4>
     <div id="listaPedido"></div>
-    <h4>Ingredientes</h4>
-    <label class="opcion"><input type="checkbox" name="Ingrediente" value="Tomate"> Tomate</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Cebolla"> Cebolla</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Panceta"> Panceta</label><label class="opcion"><input type="checkbox" name="Ingrediente" value="Lechuga"> Lechuga</label>
+    <select id="selectorProducto" aria-label="Agregar un producto"><option value="">+ Agregar un producto</option></select>
+    <p id="totalPedido" class="total" aria-live="polite"></p>
+    <button type="button" id="vaciar" class="vaciar">Vaciar carrito</button>
     <h4>Método de pago*</h4>
     <label class="opcion"><input type="radio" id="efectivo" name="metodoPago" value="En efectivo"> Efectivo</label><label class="opcion"><input type="radio" id="transferencia" name="metodoPago" value="Por transferencia"> Transferencia</label>
     <label for="datoAbonar" id="textAbonar">¿Con cuánto abonará?*
