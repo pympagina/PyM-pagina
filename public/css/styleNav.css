@@ -26,3 +26,28 @@ nav a{min-height:44px;display:flex;align-items:center;margin:2px;padding:8px 12p
 .botonFlotante{width:48px;height:48px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 #carrito{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 }
+/* Tema oscuro */
+body{background:radial-gradient(circle at 80% 0,rgba(255,126,95,.22),transparent 45%),radial-gradient(circle at 0 60%,rgba(128,64,15,.3),transparent 45%),#0d0a09 fixed}
+body header{background:rgba(176,176,176,.14);color:var(--crema);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+body .logo img{border:2px solid var(--naranja);border-radius:50%}
+body nav a:hover,body nav a.activo,body .boton:not(.secundario),body #btnEnviar,body .mas{background:linear-gradient(135deg,var(--naranja),#c2581f);color:#140b07;box-shadow:0 4px 18px rgba(255,126,95,.35)}
+body .portada h1 {text-shadow:0 0 30px rgba(255,126,95,.45)}
+body h2{color:var(--naranja);letter-spacing:2px}
+body .boton,body #btnEnviar{transition:.3s}
+body .boton:hover,body #btnEnviar:hover{transform:translateY(-3px);filter:brightness(1.12)}
+body .secundario{border-color:var(--naranja)}
+body .portada>img{flex:0 1 400px;width:100%;max-height:none;aspect-ratio:1;border-radius:50%;padding:20px;background:#f7f7f7;border:6px solid var(--naranja);box-shadow:0 0 70px rgba(255,126,95,.5)}
+body .contenedorCat,body form,body .tarjeta,body summary,body .piePagina{background:#1a1412;color:var(--crema);border:1px solid rgba(255,126,95,.25)}
+body .elementosCat img,body .producto img{background:#fff;border-radius:16px;padding:6px}
+body .elementosCat{transition:.3s}
+body .elementosCat:hover{transform:translateY(-5px);box-shadow:0 0 24px rgba(255,126,95,.35)}
+body .producto{background:linear-gradient(160deg,#2a1b16,#160f0d);border:1px solid rgba(255,126,95,.2)}
+body .producto:hover{border-color:var(--naranja);box-shadow:0 10px 30px rgba(255,126,95,.25)}
+body .producto strong{color:var(--naranja);font-size:1.2rem}
+body form h1,body h4{color:var(--naranja)}
+body .formaEntrega{background:#231a17}
+body .opcion:has(:checked){color:#140b07}
+body .campo input,body #datoAbonar{background:#0d0a09;color:var(--crema);border-color:#4a3a34}
+@keyframes aparecer{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:no-preference){main,form{animation:aparecer .7s ease both}}
+@media(max-width:700px){body .portada>img{flex:none;width:min(270px,82%);padding:12px;box-shadow:0 0 40px rgba(255,126,95,.45)}}
