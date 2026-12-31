@@ -1,32 +1,47 @@
-// DATOS DE PRUEBA. Más adelante este archivo se reemplaza por Supabase.
-// LOS PRECIOS SON INVENTADOS: cargar los reales antes de publicar.
-// precio: un número (por ejemplo 8000) o null si todavía no está definido.
-// disponible: false oculta el producto de la carta y del pedido.
-// extras: precio 0 significa sin cargo.
-const EXTRAS = [
-  { id: 'tomate', nombre: 'Tomate', precio: 0 },
-  { id: 'cebolla', nombre: 'Cebolla', precio: 0 },
-  { id: 'panceta', nombre: 'Panceta', precio: 1500 },
-  { id: 'lechuga', nombre: 'Lechuga', precio: 0 }
-];
-const TODOS_LOS_EXTRAS = EXTRAS.map((e) => e.id);
+// Carga la carta desde Supabase y después inicia la página.
+// La clave "publishable" es pública: los permisos (RLS) solo dejan leer.
+const SUPABASE_URL = 'https://jlkfkezziuzwkefecabh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rJSoJb56n55_OylL8bBjLg_DVIMnezq';
 
-const CATEGORIAS = [
-  { id: 'hamburguesas', nombre: 'Hamburguesas', foto: 'public/images/imgsCategoria/hamburguesa.PNG', extras: TODOS_LOS_EXTRAS },
-  { id: 'lomitos', nombre: 'Lomitos', foto: 'public/images/imgsCategoria/Lomito.png', extras: TODOS_LOS_EXTRAS },
-  { id: 'panchos', nombre: 'Panchos', foto: 'public/images/Logo.png', extras: [] },
-  { id: 'pizzas', nombre: 'Pizzas', foto: 'public/images/Logo.png', extras: [] },
-  { id: 'sanguches', nombre: 'Sánguches', foto: 'public/images/Logo.png', extras: TODOS_LOS_EXTRAS },
-  { id: 'empanadas', nombre: 'Empanadas', foto: 'public/images/imgsCategoria/Empanadas.png', extras: [] },
-  { id: 'bebidas', nombre: 'Bebidas', foto: 'public/images/imgsCategoria/CocaCola.png', extras: [] }
-];
+var EXTRAS, CATEGORIAS, PRODUCTOS;
 
-const PRODUCTOS = [
-  { id: 'hamburguesa', categoria: 'hamburguesas', nombre: 'Hamburguesa', descripcion: 'Descripción a completar', precio: 9000, foto: 'public/images/imgsCategoria/hamburguesa.PNG', disponible: true },
-  { id: 'lomito', categoria: 'lomitos', nombre: 'Lomito', descripcion: 'Descripción a completar', precio: 12000, foto: 'public/images/imgsCategoria/Lomito.png', disponible: true },
-  { id: 'pancho', categoria: 'panchos', nombre: 'Pancho', descripcion: 'Descripción a completar', precio: 3500, foto: '', disponible: true },
-  { id: 'pizza', categoria: 'pizzas', nombre: 'Pizza', descripcion: 'Descripción a completar', precio: 11000, foto: '', disponible: true },
-  { id: 'milanesa', categoria: 'sanguches', nombre: 'Sánguche de milanesa', descripcion: 'Descripción a completar', precio: 10000, foto: '', disponible: true },
-  { id: 'empanada', categoria: 'empanadas', nombre: 'Empanada', descripcion: 'Descripción a completar', precio: 1500, foto: 'public/images/imgsCategoria/Empanadas.png', disponible: true },
-  { id: 'gaseosa', categoria: 'bebidas', nombre: 'Gaseosa', descripcion: 'Descripción a completar', precio: 3000, foto: 'public/images/imgsCategoria/CocaCola.png', disponible: true }
-];
+(async function () {
+  const zonas = document.querySelectorAll('#grillaProductos, #listaPedido');
+  const avisar = (texto) => zonas.forEach((zona) => {
+    const p = document.createElement('p');
+    p.textContent = texto;
+    zona.replaceChildren(p);
+  });
+
+  async function leer(consulta) {
+    const respuesta = await fetch(`${SUPABASE_URL}/rest/v1/${consulta}`, {
+      headers: { apikey: SUPABASE_KEY }
+    });
+    if (!respuesta.ok) throw new Error(`${respuesta.status} ${await respuesta.text()}`);
+    return respuesta.json();
+  }
+
+  function cargarScript(ruta) {
+    const script = document.createElement('script');
+    script.src = ruta;
+    script.async = false; // respeta el orden
+    document.body.append(script);
+  }
+
+  avisar('Cargando la carta…');
+  try {
+    [EXTRAS, CATEGORIAS, PRODUCTOS] = await Promise.all([
+      leer('extras?select=*&order=nombre'),
+      leer('categorias?select=*&order=orden'),
+      leer('productos?select=*&order=orden')
+    ]);
+  } catch (error) {
+    console.error('No se pudo leer Supabase:', error);
+    avisar('No pudimos cargar la carta. Probá de nuevo o escribinos por WhatsApp.');
+    return;
+  }
+
+  avisar('');
+  cargarScript('public/carta.js');
+  if (document.querySelector('form')) cargarScript('public/main.js');
+})();
