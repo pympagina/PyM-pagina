@@ -1,6 +1,48 @@
-.tarjeta,details{max-width:750px;margin:18px auto;line-height:1.6}
-.tarjeta{padding:10px 24px;border-radius:15px;background:var(--bordo)}
-summary{cursor:pointer;padding:14px;border-radius:10px;background:var(--crema);color:#333;font-weight:700;transition:.3s}
-summary:hover{border-radius:40px;background:var(--gris)}
-iframe{width:100%;height:350px;border:0;border-radius:15px}
-@media(max-width:700px){.tarjeta{padding:6px 14px}p{overflow-wrap:break-word}iframe{height:260px}}
+.tarjeta,
+details {
+  max-width: 750px;
+  margin: 18px auto;
+  line-height: 1.6;
+}
+
+.tarjeta {
+  padding: 10px 24px;
+  border-radius: 15px;
+  background: var(--bordo);
+}
+
+summary {
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--crema);
+  color: #333;
+  font-weight: 700;
+  transition: .3s;
+}
+
+summary:hover {
+  border-radius: 40px;
+  background: var(--gris);
+}
+
+iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 15px;
+}
+
+@media (max-width: 700px) {
+  .tarjeta {
+    padding: 6px 14px;
+  }
+
+  p {
+    overflow-wrap: break-word;
+  }
+
+  iframe {
+    height: 260px;
+  }
+}
