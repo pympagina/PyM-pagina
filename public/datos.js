@@ -43,8 +43,5 @@ var EXTRAS, CATEGORIAS, PRODUCTOS;
 
   avisar('');
   cargarScript('public/carta.js');
-  if (document.querySelector('form')) {
-    cargarScript('public/buscador.js');
-    cargarScript('public/main.js');
-  }
+  if (document.querySelector('form')) cargarScript('public/main.js');
 })();
