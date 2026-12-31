@@ -24,22 +24,54 @@
 </form>
 
 <main id="panel" hidden>
-  <form id="ficha">
-    <h2 id="tituloFicha">Nueva comida</h2>
-    <label>Nombre <input id="nombre" required maxlength="60"></label>
-    <label>Categoría <select id="categoria" required></select></label>
-    <label>Descripción <textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
-    <label>Precio <input id="precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = Consultar"></label>
-    <label>Foto <input id="foto" type="file" accept="image/*"></label>
-    <label class="casilla"><input id="disponible" type="checkbox" checked> Disponible en la carta</label>
-    <button class="principal" id="guardar">Guardar</button>
-    <button type="button" id="cancelar">Cancelar</button>
-  </form>
-  <section id="lista"></section>
+  <details open>
+    <summary>Comidas</summary>
+    <form id="ficha">
+      <h2 id="tituloFicha">Nueva comida</h2>
+      <label>Nombre <input id="nombre" required maxlength="60"></label>
+      <label>Categoría <select id="categoria" required></select></label>
+      <label>Descripción <textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
+      <label>Precio <input id="precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = Consultar"></label>
+      <label>Foto <input id="foto" type="file" accept="image/*"></label>
+      <label class="casilla"><input id="disponible" type="checkbox" checked> Disponible en la carta</label>
+      <button class="principal" id="guardar">Guardar</button>
+      <button type="button" id="cancelar">Cancelar</button>
+    </form>
+    <section id="lista" class="lista"></section>
+  </details>
+
+  <details>
+    <summary>Categorías</summary>
+    <form id="fichaCategoria">
+      <h2 id="tituloCategoria">Nueva categoría</h2>
+      <label>Nombre <input id="nombreCategoria" required maxlength="40"></label>
+      <label>Orden en la página <input id="ordenCategoria" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = al final"></label>
+      <label>Foto <input id="fotoCategoria" type="file" accept="image/*"></label>
+      <p>Extras que se pueden elegir:</p>
+      <div id="extrasCategoria"></div>
+      <button class="principal">Guardar categoría</button>
+      <button type="button" id="cancelarCategoria">Cancelar</button>
+    </form>
+    <section id="listaCategorias" class="lista"></section>
+  </details>
+
+  <details>
+    <summary>Extras</summary>
+    <form id="fichaExtra">
+      <h2 id="tituloExtra">Nuevo extra</h2>
+      <label>Nombre <input id="nombreExtra" required maxlength="40"></label>
+      <label>Precio <input id="precioExtra" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = sin cargo"></label>
+      <button class="principal">Guardar extra</button>
+      <button type="button" id="cancelarExtra">Cancelar</button>
+    </form>
+    <section id="listaExtras" class="lista"></section>
+  </details>
+
   <button type="button" id="salir">Cerrar sesión</button>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="public/admin.js"></script>
+<script src="public/admin-categorias.js"></script>
 </body>
 </html>

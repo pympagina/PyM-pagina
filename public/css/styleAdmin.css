@@ -3,15 +3,18 @@ body form{width:100%;max-width:520px;margin:20px auto;padding:20px;border-radius
 form h2{margin:0;font-size:1.2rem}
 label{font-weight:600}
 input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:10px;border:1px solid #4a3a34;border-radius:8px;background:#0d0a09;color:var(--crema);font:inherit;font-size:16px}
-.casilla{display:flex;align-items:center;gap:10px}
-.casilla input{width:22px;min-height:22px;margin:0;accent-color:var(--naranja)}
+.casilla{display:flex;align-items:center;gap:10px;min-height:36px}
+.casilla input{width:22px;min-height:22px;margin:0;flex:none;accent-color:var(--naranja)}
 button{min-height:44px;padding:8px 14px;border:1px solid var(--naranja);border-radius:10px;background:none;color:var(--crema);font:inherit;font-weight:700;cursor:pointer}
 button.principal{background:var(--naranja);color:#140b07}
 button:disabled{opacity:.5}
+body details{max-width:720px}
 #aviso{position:sticky;bottom:10px;z-index:8;color:var(--naranja);font-weight:700}
 #aviso:not(:empty){padding:10px;border-radius:10px;background:#1a1412}
-#lista{max-width:720px;margin:0 auto 20px}
-#lista article{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;padding:10px;border:1px solid #4a3a34;border-radius:12px;background:#1a1412}
-#lista img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#fff}
-#lista p{flex:1 1 160px;margin:0;text-align:left;overflow-wrap:anywhere}
-@media(max-width:500px){#lista button{flex:1}body form{padding:14px}}
+.lista{max-width:720px;margin:0 auto 20px}
+.lista article{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;padding:10px;border:1px solid #4a3a34;border-radius:12px;background:#1a1412}
+.lista img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#fff}
+.lista p{flex:1 1 160px;margin:0;text-align:left;overflow-wrap:anywhere}
+details{margin:14px auto}
+summary{padding:14px;border:1px solid var(--naranja);border-radius:10px;font-weight:700;cursor:pointer}
+@media(max-width:500px){.lista button{flex:1}body form{padding:14px}}
