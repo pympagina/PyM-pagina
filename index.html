@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="public/css/styleNav.css">
   <link rel="stylesheet" href="public/css/styleInicio.css">
+  <link rel="stylesheet" href="public/css/styleCarta.css">
   <link rel="icon" type="image/png" href="public/images/miniLogo.png">
   <title>PyM Rotisería</title>
 </head>
@@ -24,13 +25,10 @@
     </div>
     <img src="public/images/imgsCategoria/hamburguesa.PNG" alt="Hamburguesa">
   </section>
-  <section class="contenedorCat">
-    <h2>Categorías</h2>
-    <div class="categorias" id="listaCategorias"></div>
-  </section>
   <section id="carta">
-    <h2>La carta</h2>
-    <button type="button" id="verTodo" class="boton secundario" hidden>Ver todo</button>
+    <h2 id="tituloCarta">La carta</h2>
+    <div class="categorias" id="listaCategorias"></div>
+    <button type="button" id="verTodo" hidden>← Volver a las categorías</button>
     <div class="grilla" id="grillaProductos"></div>
   </section>
 </main>
@@ -43,6 +41,15 @@
   </div>
   <p>&copy; 2026 PyM Rotisería</p>
 </footer>
+<script>
+  // Título de la sección según la categoría elegida
+  const titulo = document.querySelector('#tituloCarta');
+  document.querySelector('#listaCategorias').addEventListener('click', (evento) => {
+    const categoria = evento.target.closest('a');
+    if (categoria) titulo.textContent = categoria.textContent;
+  });
+  document.querySelector('#verTodo').addEventListener('click', () => { titulo.textContent = 'La carta'; });
+</script>
 <script src="public/datos.js"></script>
 </body>
 </html>

@@ -1,0 +1,36 @@
+/* Carta: primero las categorías y, al elegir una, sus productos */
+#carta{margin-bottom:10px;padding:18px 16px 28px;border-radius:18px;background:#fff;color:#222}
+#carta h2{margin:6px 0 24px;color:#222}
+#carta h2::after{content:'';display:block;width:80px;height:4px;margin:8px auto 0;border-radius:2px;background:var(--naranja)}
+
+/* Sin categoría elegida no se muestran productos (sí los avisos de carga) */
+#verTodo[hidden]~.grilla:has(article){display:none}
+/* Con categoría elegida se ocultan las categorías */
+#listaCategorias:has(~#verTodo:not([hidden])){display:none}
+
+#carta .categorias,#carta .grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
+#carta .elementosCat{justify-content:flex-start;gap:14px;font-weight:500;font-size:1.15rem}
+#carta .elementosCat img{width:120px;height:100px;background:none;object-fit:contain}
+#carta .elementosCat:hover{box-shadow:0 6px 18px rgba(0,0,0,.12)}
+
+#carta #verTodo{display:block;min-height:44px;margin:-8px 0 16px;padding:8px 0;border:0;background:none;color:#222;font:inherit;font-weight:700;cursor:pointer}
+#carta #verTodo[hidden]{display:none}
+
+#carta .producto{align-items:center;padding:12px;background:none;border:1px solid transparent;color:#222;text-align:center}
+#carta .producto:hover{border-color:#eee;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+#carta .producto img{height:140px;background:none}
+#carta .producto h3{font-weight:600}
+#carta .producto .fila{justify-content:center;gap:14px;width:100%}
+#carta .producto strong{color:#a8420c}
+
+@media(max-width:900px){#carta .categorias,#carta .grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+#carta{padding:12px 8px 20px}
+#carta .categorias,#carta .grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}
+#carta .elementosCat{font-size:1rem}
+#carta .elementosCat img{width:90px;height:76px}
+#carta .producto{padding:8px 4px}
+#carta .producto img{height:100px}
+#carta .producto .fila{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:360px){#carta .grilla{grid-template-columns:1fr}}
