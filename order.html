@@ -18,9 +18,10 @@
   <div class="formaEntrega">
     <h4>Tu pedido*</h4>
     <div id="listaPedido"></div>
-    <select id="selectorProducto" aria-label="Agregar un producto"><option value="">+ Agregar un producto</option></select>
+    <a href="index.html#carta" style="display:block;margin:8px 0;padding:12px;border:1px solid var(--naranja);border-radius:10px;text-align:center;font-weight:700">+ Agregar productos desde la carta</a>
     <p id="totalPedido" class="total" aria-live="polite"></p>
     <button type="button" id="vaciar" class="vaciar">Vaciar carrito</button>
+    <select id="selectorProducto" hidden><option value=""></option></select>
     <h4>Método de pago*</h4>
     <label class="opcion"><input type="radio" id="efectivo" name="metodoPago" value="En efectivo"> Efectivo</label><label class="opcion"><input type="radio" id="transferencia" name="metodoPago" value="Por transferencia"> Transferencia</label>
     <label for="datoAbonar" id="textAbonar">¿Con cuánto abonará?*

@@ -1,0 +1,8 @@
+#buscador{width:100%;min-height:44px;margin:12px 0 8px;padding:10px;border:1px solid var(--naranja);border-radius:8px;background:#0d0a09;color:var(--crema);font:inherit;font-size:16px}
+#resultados details{max-width:none;margin:0 0 6px}
+#resultados summary{min-height:44px;padding:12px;border-radius:8px;background:none;font-size:1rem}
+#resultados summary:hover{border-radius:8px;background:#2a1b16}
+.resultado{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid #3a2a24;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.resultado:hover{background:#2a1b16}
+.resultado span{min-width:0;overflow-wrap:anywhere}
+.resultado strong{white-space:pre;color:var(--naranja)}

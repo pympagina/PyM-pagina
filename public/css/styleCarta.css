@@ -1,0 +1,276 @@
+/* Carta: primero las categorías y, al elegir una, sus productos */
+#carta {
+  margin-bottom: 10px;
+  padding: 18px 16px 28px;
+  border-radius: 18px;
+  background: #fff;
+  color: #222;
+}
+
+#carta h2 {
+  margin: 6px 0 24px;
+  color: #222;
+}
+
+#carta h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: var(--naranja);
+}
+
+/* Sin categoría elegida no se muestran productos (sí los avisos de carga) */
+#verTodo[hidden]~.grilla:has(article) {
+  display: none;
+}
+
+/* Con categoría elegida se ocultan las categorías */
+#listaCategorias:has(~#verTodo:not([hidden])) {
+  display: none;
+}
+
+#carta .categorias,
+#carta .grilla {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 16px;
+}
+
+#carta .elementosCat {
+  justify-content: flex-start;
+  gap: 14px;
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+
+#carta .elementosCat img {
+  width: 120px;
+  height: 100px;
+  background: none;
+  object-fit: contain;
+}
+
+#carta .elementosCat:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+
+#carta #verTodo {
+  display: block;
+  min-height: 44px;
+  margin: -8px 0 16px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #222;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#carta #verTodo[hidden] {
+  display: none;
+}
+
+#carta .producto {
+  position: relative;
+  align-items: center;
+  padding: 12px;
+  background: none;
+  border: 1px solid transparent;
+  color: #222;
+  text-align: center;
+}
+
+#carta .producto:hover {
+  border-color: #eee;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+}
+
+#carta .producto img {
+  height: 140px;
+  background: none;
+}
+
+#carta .producto h3 {
+  font-weight: 600;
+}
+
+#carta .producto .fila {
+  justify-content: center;
+  width: 100%;
+}
+
+#carta .producto strong {
+  color: #a8420c;
+}
+
+/* El botón es invisible y cubre toda la tarjeta: tocar el producto lo selecciona */
+#carta .producto .mas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+
+#carta .producto .mas:focus-visible {
+  outline: 3px solid var(--naranja);
+}
+
+/* Ventana para elegir extras y cantidad */
+#elegir {
+  width: min(420px, calc(100% - 24px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--naranja);
+  border-radius: 18px;
+  background: #1a1412;
+  color: var(--crema);
+  text-align: left;
+}
+
+#elegir::backdrop {
+  background: rgba(0, 0, 0, .7);
+}
+
+#elegir h3 {
+  margin: 0 44px 6px 0;
+  font-size: 1.3rem;
+}
+
+#elegir h4 {
+  margin: 12px 0 8px;
+  color: var(--naranja);
+}
+
+#elegir button {
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#elegir .cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.6rem;
+}
+
+#elegir .opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0 6px 6px 0;
+  padding: 6px 12px;
+  border: 1px solid #6a5a54;
+  border-radius: 22px;
+  cursor: pointer;
+}
+
+#elegir .opcion:has(:checked) {
+  border-color: var(--naranja);
+  background: rgba(255, 126, 95, .25);
+}
+
+#elegir .campo {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+#elegir .campo input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid #4a3a34;
+  border-radius: 8px;
+  background: #0d0a09;
+  color: var(--crema);
+  font-size: 16px;
+}
+
+#elegir .cantidad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+#elegir .cantidad button {
+  width: 44px;
+  border: 1px solid var(--naranja);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 1.3rem;
+}
+
+#elegir .confirmar {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: var(--naranja);
+  color: #140b07;
+}
+
+@media (max-width: 900px) {
+  #carta .categorias,
+  #carta .grilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #carta {
+    padding: 12px 8px 20px;
+  }
+
+  #carta .categorias,
+  #carta .grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 8px;
+  }
+
+  #carta .elementosCat {
+    font-size: 1rem;
+  }
+
+  #carta .elementosCat img {
+    width: 90px;
+    height: 76px;
+  }
+
+  #carta .producto {
+    padding: 8px 4px;
+  }
+
+  #carta .producto img {
+    height: 100px;
+  }
+}
+
+@media (max-width: 360px) {
+  #carta .grilla {
+    grid-template-columns: 1fr;
+  }
+}
