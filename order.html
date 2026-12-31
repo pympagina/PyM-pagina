@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="public/css/styleNav.css">
   <link rel="stylesheet" href="public/css/styleForm.css">
+  <link rel="stylesheet" href="public/css/styleBuscador.css">
   <link rel="icon" type="image/png" href="public/images/miniLogo.png">
   <title>Realizar un pedido</title>
 </head>
@@ -18,9 +19,12 @@
   <div class="formaEntrega">
     <h4>Tu pedido*</h4>
     <div id="listaPedido"></div>
-    <select id="selectorProducto" aria-label="Agregar un producto"><option value="">+ Agregar un producto</option></select>
     <p id="totalPedido" class="total" aria-live="polite"></p>
     <button type="button" id="vaciar" class="vaciar">Vaciar carrito</button>
+    <h4>Agregar productos</h4>
+    <input id="buscador" type="search" placeholder="Buscar una comida…" aria-label="Buscar una comida" autocomplete="off">
+    <div id="resultados"></div>
+    <select id="selectorProducto" hidden><option value=""></option></select>
     <h4>Método de pago*</h4>
     <label class="opcion"><input type="radio" id="efectivo" name="metodoPago" value="En efectivo"> Efectivo</label><label class="opcion"><input type="radio" id="transferencia" name="metodoPago" value="Por transferencia"> Transferencia</label>
     <label for="datoAbonar" id="textAbonar">¿Con cuánto abonará?*
