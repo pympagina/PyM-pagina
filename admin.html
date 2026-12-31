@@ -67,11 +67,22 @@
     <section id="listaExtras" class="lista"></section>
   </details>
 
+  <details>
+    <summary>Backup</summary>
+    <form id="fichaBackup">
+      <p>Descargá una copia después de cada cambio importante y guardala en un lugar seguro.</p>
+      <button type="button" class="principal" id="descargar">Descargar backup</button>
+      <label>Restaurar desde un archivo <input id="archivoBackup" type="file" accept=".json,application/json"></label>
+      <button type="button" id="restaurar">Restaurar</button>
+    </form>
+  </details>
+
   <button type="button" id="salir">Cerrar sesión</button>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="public/admin.js"></script>
 <script src="public/admin-categorias.js"></script>
+<script src="public/admin-backup.js"></script>
 </body>
 </html>
