@@ -1,15 +1,20 @@
-// Carta y carrito, generados a partir de datos.js
+// Carta, ventana de elección y carrito, generados a partir de los datos cargados
 const carrito = (function () {
   const CLAVE = 'pym-carrito';
   const disponibles = PRODUCTOS.filter((p) => p.disponible);
   const producto = (id) => disponibles.find((p) => p.id === id);
-  const extrasDe = (p) => CATEGORIAS.find((c) => c.id === p.categoria)?.extras || [];
+  const extrasDe = (p) => {
+    const ids = CATEGORIAS.find((c) => c.id === p.categoria)?.extras || [];
+    return EXTRAS.filter((e) => ids.includes(e.id));
+  };
   let lineas = leer();
 
   function leer() {
     try {
       const guardado = JSON.parse(localStorage.getItem(CLAVE)) || [];
-      return guardado.filter((l) => producto(l.id) && l.cantidad > 0);
+      return guardado
+        .filter((l) => producto(l.id) && l.cantidad > 0)
+        .map((l) => ({ ...l, extras: l.extras || [], nota: l.nota || '' }));
     } catch {
       return [];
     }
@@ -24,16 +29,14 @@ const carrito = (function () {
     dibujarContador();
   }
 
-  // Suma a una línea sin extras; si no existe, crea una nueva
-  function agregar(id) {
-    if (!producto(id)) return;
-    const linea = lineas.find((l) => l.id === id && l.extras.length === 0);
-    if (linea) linea.cantidad = Math.min(50, linea.cantidad + 1);
-    else lineas.push({ id, cantidad: 1, extras: [] });
+  // Junta con una línea igual (mismos extras y aclaración) o crea una nueva
+  function agregar(id, cantidad, extras, nota) {
+    const clave = [...extras].sort().join();
+    const linea = lineas.find((l) => l.id === id && l.nota === nota && [...l.extras].sort().join() === clave);
+    if (linea) linea.cantidad = Math.min(50, linea.cantidad + cantidad);
+    else lineas.push({ id, cantidad, extras, nota });
     guardar();
   }
-
-  const nombresExtras = (l) => EXTRAS.filter((e) => l.extras.includes(e.id)).map((e) => e.nombre);
 
   // null cuando falta el precio del producto
   function subtotal(l) {
@@ -52,8 +55,10 @@ const carrito = (function () {
 
   function detalle() {
     return lineas.map((l) => {
-      const extras = nombresExtras(l);
-      return `- ${l.cantidad} x ${producto(l.id).nombre}` + (extras.length ? ` (${extras.join(', ')})` : '');
+      const extras = EXTRAS.filter((e) => l.extras.includes(e.id)).map((e) => e.nombre);
+      return `- ${l.cantidad} x ${producto(l.id).nombre}`
+        + (extras.length ? ` (${extras.join(', ')})` : '')
+        + (l.nota ? ` | Aclaración: ${l.nota}` : '');
     });
   }
 
@@ -78,6 +83,79 @@ const carrito = (function () {
     img.alt = texto;
     img.loading = 'lazy';
     return img;
+  }
+
+  // Controles − cantidad +, usados en la ventana y en el carrito
+  function contador(nombre, valor, cambiar) {
+    const controles = crear('div', 'cantidad');
+    const numero = crear('span', '', String(valor));
+    controles.append(
+      boton('−', '', 'Quitar uno de ' + nombre, () => cambiar(-1, numero)),
+      numero,
+      boton('+', '', 'Sumar uno de ' + nombre, () => cambiar(1, numero))
+    );
+    return controles;
+  }
+
+  // Casillas de extras; "elegidos" se actualiza al marcarlas
+  function casillas(p, elegidos, alCambiar) {
+    return extrasDe(p).map((e) => {
+      const opcion = crear('label', 'opcion');
+      const casilla = crear('input');
+      casilla.type = 'checkbox';
+      casilla.checked = elegidos.has(e.id);
+      casilla.addEventListener('change', () => {
+        if (casilla.checked) elegidos.add(e.id);
+        else elegidos.delete(e.id);
+        alCambiar();
+      });
+      opcion.append(casilla, ' ' + e.nombre + (e.precio ? ` +${precio(e.precio)}` : ''));
+      return opcion;
+    });
+  }
+
+  function campoNota(valor) {
+    const etiqueta = crear('label', 'campo', 'Aclaración (opcional)');
+    const entrada = crear('input');
+    entrada.type = 'text';
+    entrada.maxLength = 100;
+    entrada.placeholder = 'Ej.: sin mayonesa';
+    entrada.value = valor;
+    etiqueta.append(entrada);
+    return { etiqueta, entrada };
+  }
+
+  // Ventana que se abre al tocar "+" en la carta
+  function elegir(p, alAgregar) {
+    const ventana = crear('dialog');
+    ventana.id = 'elegir';
+    ventana.setAttribute('aria-label', 'Elegir ' + p.nombre);
+    const elegidos = new Set();
+    let cantidad = 1;
+    const nota = campoNota('');
+    const confirmar = boton('', 'confirmar', 'Agregar al pedido', () => {
+      agregar(p.id, cantidad, [...elegidos], nota.entrada.value.trim());
+      ventana.close();
+      alAgregar();
+    });
+    const actualizar = () => {
+      const valor = subtotal({ id: p.id, cantidad, extras: [...elegidos] });
+      confirmar.textContent = 'Agregar · ' + precio(valor);
+    };
+
+    ventana.append(boton('×', 'cerrar', 'Cerrar', () => ventana.close()), crear('h3', '', p.nombre), crear('p', '', p.descripcion));
+    const opciones = casillas(p, elegidos, actualizar);
+    if (opciones.length) ventana.append(crear('h4', '', 'Extras'), ...opciones);
+    ventana.append(nota.etiqueta, contador(p.nombre, cantidad, (paso, numero) => {
+      cantidad = Math.max(1, Math.min(50, cantidad + paso));
+      numero.textContent = cantidad;
+      actualizar();
+    }), confirmar);
+
+    ventana.addEventListener('close', () => ventana.remove());
+    document.body.append(ventana);
+    actualizar();
+    ventana.showModal();
   }
 
   // Número de productos sobre el botón flotante
@@ -106,22 +184,15 @@ const carrito = (function () {
     grilla.replaceChildren(...lista.map((p) => {
       const tarjeta = crear('article', 'producto');
       const fila = crear('div', 'fila');
-      const mas = crear('a', 'mas', '+');
-      mas.href = '#carta';
-      mas.setAttribute('role', 'button');
-      mas.setAttribute('aria-label', 'Agregar ' + p.nombre + ' al pedido');
-      mas.addEventListener('click', (evento) => {
-        evento.preventDefault();
-        agregar(p.id);
+      const mas = boton('+', 'mas', 'Elegir ' + p.nombre, () => elegir(p, () => {
         mas.textContent = '✓';
-        setTimeout(() => { mas.textContent = '+'; }, 800);
-      });
+        setTimeout(() => { mas.textContent = '+'; }, 900);
+      }));
       fila.append(crear('strong', '', p.precio === null ? 'Consultar' : precio(p.precio)), mas);
       tarjeta.append(imagen(p.foto, p.nombre), crear('h3', '', p.nombre), crear('p', '', p.descripcion), fila);
       return tarjeta;
     }));
     if (lista.length === 0) grilla.append(crear('p', '', 'Por ahora no hay productos en esta categoría.'));
-    categorias.querySelectorAll('a').forEach((a) => a.classList.toggle('activa', a.dataset.categoria === categoria));
     verTodo.hidden = !categoria;
   }
 
@@ -129,7 +200,6 @@ const carrito = (function () {
     CATEGORIAS.forEach((c) => {
       const enlace = crear('a', 'elementosCat');
       enlace.href = '#carta';
-      enlace.dataset.categoria = c.id;
       enlace.append(imagen(c.foto, ''), crear('span', '', c.nombre));
       enlace.addEventListener('click', () => mostrar(c.id));
       categorias.append(enlace);
@@ -138,9 +208,9 @@ const carrito = (function () {
     mostrar();
   }
 
-  // Pedido: líneas del carrito
+  // Pedido: líneas del carrito, editables
   const listaPedido = document.querySelector('#listaPedido');
-  const selector = document.querySelector('#selectorProducto');
+  const vaciar = document.querySelector('#vaciar');
 
   function dibujarPedido() {
     if (!listaPedido) return;
@@ -148,56 +218,35 @@ const carrito = (function () {
       const p = producto(l.id);
       const caja = crear('div', 'linea');
       const cabecera = crear('div', 'linea-cabecera');
-      const controles = crear('div', 'cantidad');
-      const cambiar = (paso) => {
+      cabecera.append(crear('strong', '', p.nombre), contador(p.nombre, l.cantidad, (paso) => {
         l.cantidad = Math.min(50, l.cantidad + paso);
         if (l.cantidad < 1) lineas.splice(indice, 1);
         guardar();
         dibujarPedido();
-      };
-      controles.append(
-        boton('−', '', 'Quitar uno de ' + p.nombre, () => cambiar(-1)),
-        crear('span', '', String(l.cantidad)),
-        boton('+', '', 'Sumar uno de ' + p.nombre, () => cambiar(1))
-      );
-      cabecera.append(crear('strong', '', p.nombre), controles);
-      caja.append(cabecera);
-
-      EXTRAS.filter((e) => extrasDe(p).includes(e.id)).forEach((e) => {
-        const opcion = crear('label', 'opcion');
-        const casilla = crear('input');
-        casilla.type = 'checkbox';
-        casilla.checked = l.extras.includes(e.id);
-        casilla.addEventListener('change', () => {
-          l.extras = casilla.checked ? [...l.extras, e.id] : l.extras.filter((id) => id !== e.id);
-          guardar();
-          dibujarPedido();
-        });
-        opcion.append(casilla, ' ' + e.nombre + (e.precio ? ` +${precio(e.precio)}` : ''));
-        caja.append(opcion);
+      }));
+      const elegidos = new Set(l.extras);
+      const nota = campoNota(l.nota);
+      nota.entrada.addEventListener('input', () => {
+        l.nota = nota.entrada.value.trim();
+        guardar();
       });
-
-      caja.append(crear('p', 'subtotal', 'Subtotal: ' + precio(subtotal(l))));
+      caja.append(cabecera, ...casillas(p, elegidos, () => {
+        l.extras = [...elegidos];
+        guardar();
+        dibujarPedido();
+      }), nota.etiqueta, crear('p', 'subtotal', 'Subtotal: ' + precio(subtotal(l))));
       return caja;
     }));
     if (lineas.length === 0) listaPedido.append(crear('p', '', 'Todavía no agregaste productos.'));
     document.querySelector('#totalPedido').textContent = 'Total: ' + precio(total());
-    document.querySelector('#vaciar').hidden = lineas.length === 0;
+    vaciar.hidden = lineas.length === 0;
   }
 
-  if (selector) {
-    disponibles.forEach((p) => selector.add(new Option(p.nombre, p.id)));
-    selector.addEventListener('change', () => {
-      agregar(selector.value);
-      selector.value = '';
-      dibujarPedido();
-    });
-    document.querySelector('#vaciar').addEventListener('click', () => {
-      lineas = [];
-      guardar();
-      dibujarPedido();
-    });
-  }
+  vaciar?.addEventListener('click', () => {
+    lineas = [];
+    guardar();
+    dibujarPedido();
+  });
 
   dibujarContador();
   dibujarPedido();
